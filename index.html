@@ -2,144 +2,472 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Letovka – akční zpáteční letenky z Česka a okolí</title>
-<meta name="description" content="Ověřené akční zpáteční letenky z Prahy, Brna, Ostravy, Vídně, Bratislavy, Katovic, Krakova a Vratislavi. Každý den nové dealy.">
-<meta property="og:title" content="Letovka – akční zpáteční letenky">
-<meta property="og:description" content="Ověřené akční letenky z Česka a okolí. Každý den nové dealy.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Letovka – levné zpáteční letenky z Česka a okolí</title>
+<meta name="description" content="Ověřené akční zpáteční letenky z Prahy, Brna, Ostravy, Vídně, Bratislavy, Katovic, Krakova a Vratislavi. Každý den nové dealy se srovnáním s běžnou cenou.">
+<link rel="canonical" href="https://letovka.cz/">
+<meta property="og:title" content="Letovka – levné zpáteční letenky z Česka a okolí">
+<meta property="og:description" content="Ověřené akční letenky z 8 letišť v okolí. Každý den nové dealy.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://letovka.cz/">
+<meta property="og:image" content="https://letovka.cz/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffcc00">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ffcc00'/%3E%3Cpath d='M18 46 82 22 60 80 50 56z' fill='%23111214'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600;700&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://jiivnbytmlptlizdqkil.supabase.co" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--sign:#ffcc00;--ink:#111214;--paper:#fbfaf6;--muted:#5d5f63;--line:#e4e1d8;--display:"Barlow Condensed",sans-serif;--body:"Barlow",sans-serif;--mono:"IBM Plex Mono",monospace}
+:root{--sign:#ffcc00;--sign2:#ffe066;--ink:#111214;--ink2:#1c1d21;--paper:#f7f5ef;--card:#fff;--muted:#64666b;--line:#e3dfd3;--ok:#0f7b4d;--wa:#1f8f4e;
+--display:"Barlow Condensed",system-ui,sans-serif;--body:"Barlow",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--r:20px}
 *{box-sizing:border-box;margin:0}
-html{-webkit-text-size-adjust:100%}
-body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45;overflow-x:hidden}
 a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
-header{background:var(--sign)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:34px;letter-spacing:-.02em;text-decoration:none}
-.logo i{width:28px;height:28px;background:var(--ink);clip-path:polygon(0 40%,100% 0,62% 100%,48% 58%)}
-.ig{font-family:var(--mono);font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:3px solid var(--ink);border-radius:99px;padding:7px 14px;white-space:nowrap}
-.ig:hover{background:var(--ink);color:var(--sign)}
-.hero{padding:28px 0 44px}
-.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(44px,9vw,92px);line-height:.92;letter-spacing:-.01em;max-width:12ch}
-.hero p{margin-top:16px;font-size:19px;max-width:46ch}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.chip{font-family:var(--mono);font-weight:600;font-size:13px;letter-spacing:.06em;background:var(--ink);color:var(--sign);padding:6px 11px;border-radius:8px}
-main.wrap{padding-top:44px;padding-bottom:56px}
-.bar{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}
-.bar h2{font-family:var(--display);font-weight:800;font-size:40px;line-height:1}
-.filters{display:flex;flex-wrap:wrap;gap:6px}
-.filters button{font:600 14px var(--body);border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:99px;padding:6px 12px;cursor:pointer}
-.filters button[aria-pressed=true]{background:var(--ink);color:var(--sign)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.card{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;position:relative}
+button{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.mono{font-family:var(--mono);font-weight:600;letter-spacing:.07em;text-transform:uppercase}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* header */
+.nav{position:sticky;top:0;z-index:30;background:var(--sign);border-bottom:2px solid var(--ink)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;height:58px}
+.logo{display:flex;align-items:center;gap:9px;font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.02em;text-decoration:none}
+.logo i{width:24px;height:24px;background:var(--ink);clip-path:polygon(0 40%,100% 0,62% 100%,48% 58%)}
+.navr{display:flex;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;border:2px solid var(--ink);border-radius:99px;padding:7px 13px;white-space:nowrap;background:transparent;cursor:pointer}
+.pill:hover{background:var(--ink);color:var(--sign)}
+.pill.solid{background:var(--ink);color:var(--sign)}
+.pill svg{width:16px;height:16px;flex:none}
+
+/* ticker */
+.ticker{background:var(--ink);color:var(--sign);overflow:hidden;border-bottom:2px solid var(--ink);height:38px;display:flex;align-items:center}
+.ticker .track{display:flex;gap:36px;white-space:nowrap;animation:tick 60s linear infinite;padding-left:16px;font-family:var(--mono);font-weight:600;font-size:13px;letter-spacing:.05em}
+.ticker:hover .track{animation-play-state:paused}
+.ticker b{color:#fff;font-weight:600}
+.ticker a{text-decoration:none}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* hero */
+.hero{background:var(--sign);position:relative;overflow:hidden;border-bottom:2px solid var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:center;padding-top:40px;padding-bottom:40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;background:var(--ink);color:var(--sign);padding:6px 11px;border-radius:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(46px,7.4vw,96px);line-height:.9;letter-spacing:-.015em;margin:16px 0 14px}
+h1 em{font-style:normal;position:relative;white-space:nowrap}
+h1 em::after{content:"";position:absolute;left:-2px;right:-2px;bottom:.06em;height:.16em;background:var(--ink);transform-origin:left;transform:scaleX(0);animation:under .9s .5s cubic-bezier(.2,.8,.2,1) forwards;z-index:-1;opacity:.9}
+@keyframes under{to{transform:scaleX(1)}}
+.lead{font-size:19px;max-width:44ch}
+.airports{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+.airports button{font-family:var(--mono);font-weight:600;font-size:13px;letter-spacing:.06em;border:2px solid var(--ink);background:transparent;padding:6px 10px;border-radius:9px;cursor:pointer;transition:transform .15s}
+.airports button:hover{transform:translateY(-2px)}
+.airports button[aria-pressed=true]{background:var(--ink);color:var(--sign)}
+.airports small{display:block;width:100%;font-size:13px;color:#4b4a40;margin-top:2px}
+.map{position:relative;aspect-ratio:1000/760;width:100%}
+.map svg{width:100%;height:100%;display:block;overflow:hidden}
+.map .land{stroke:rgba(17,18,20,.28);stroke-width:7.5;stroke-linecap:round;fill:none}
+.map .arc{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.4s cubic-bezier(.3,.7,.2,1) forwards}
+.map .arc.hl{stroke:#d62d20;stroke-width:4}
+@keyframes draw{to{stroke-dashoffset:0}}
+.map .ap{fill:var(--ink)}
+.map .dst{fill:var(--sign);stroke:var(--ink);stroke-width:3}
+.map text{font-family:var(--mono);font-weight:600;font-size:22px;fill:var(--ink)}
+.map .lbl{paint-order:stroke;stroke:var(--sign);stroke-width:6px}
+.map .plane{fill:var(--ink)}
+.maplegend{position:absolute;right:6px;bottom:6px;font-size:12px;background:var(--ink);color:var(--sign);padding:5px 9px;border-radius:8px}
+
+/* stats */
+.stats{background:var(--ink);color:#fff}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding-top:22px;padding-bottom:22px}
+.stat b{display:block;font-family:var(--display);font-weight:800;font-size:44px;line-height:1;color:var(--sign)}
+.stat span{font-size:14px;color:#c9c9c9}
+
+/* deals */
+main{padding:44px 0 20px}
+.sec-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(36px,5vw,52px);line-height:.95}
+.sub{color:var(--muted);margin-top:6px}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:99px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:6px 12px;font-weight:600;font-size:14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--sign)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:var(--r);display:flex;flex-direction:column;position:relative;overflow:hidden;box-shadow:0 0 0 var(--ink);transition:transform .2s,box-shadow .2s;opacity:0;transform:translateY(18px)}
+.card.in{opacity:1;transform:none;transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+.card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
 .card.hot{background:var(--ink);color:#fff}
-.tag{align-self:flex-start;font-family:var(--mono);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border:2px solid currentColor;border-radius:99px;padding:3px 10px}
+.card.flash{animation:flash 1.6s 2}
+@keyframes flash{50%{box-shadow:0 0 0 6px var(--sign),0 0 0 9px var(--ink)}}
+.cbody{padding:18px 18px 16px;display:flex;flex-direction:column;gap:11px;flex:1}
+.ctop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-right:70px}
+.tag{font-size:11px;border:2px solid currentColor;border-radius:99px;padding:2px 9px}
 .card.hot .tag{color:var(--sign)}
-.route{font-family:var(--display);font-weight:800;font-size:34px;line-height:1;padding-right:78px}
-.route small{display:block;font-family:var(--mono);font-weight:600;font-size:13px;letter-spacing:.08em;color:var(--muted);margin-top:6px}
-.card.hot .route small{color:#bdbdbd}
+.age{font-size:12px;color:var(--muted)}
+.card.hot .age{color:#b9b9b9}
+.new{font-size:11px;background:#d62d20;color:#fff;border-radius:6px;padding:2px 7px}
+.route{font-family:var(--display);font-weight:800;font-size:33px;line-height:1;padding-right:66px}
+.codes{font-family:var(--mono);font-weight:600;font-size:13px;letter-spacing:.08em;color:var(--muted);margin-top:5px}
+.card.hot .codes{color:#b9b9b9}
 .price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.price b{font-family:var(--display);font-weight:800;font-size:54px;line-height:.9}
+.price b{font-family:var(--display);font-weight:800;font-size:56px;line-height:.85;font-variant-numeric:tabular-nums}
 .price s{color:var(--muted);font-weight:600}
-.card.hot .price s{color:#bdbdbd}
-.off{position:absolute;top:16px;right:16px;width:70px;height:70px;border-radius:50%;background:var(--sign);color:var(--ink);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:24px;transform:rotate(-12deg)}
+.card.hot .price s{color:#b9b9b9}
+.off{position:absolute;top:14px;right:14px;width:72px;height:72px;border-radius:50%;background:var(--sign);color:var(--ink);border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:23px;white-space:nowrap;letter-spacing:-.02em;transform:rotate(-12deg) scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1) .25s}
+.card.in .off{transform:rotate(-12deg) scale(1)}
 .meta{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:15px}
 .meta dt{color:var(--muted)}
-.card.hot .meta dt{color:#bdbdbd}
-.buy{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--sign);color:var(--ink);font-family:var(--display);font-weight:800;font-size:22px;text-decoration:none;border-radius:12px;padding:12px;border:2px solid var(--ink)}
-.buy:hover{filter:brightness(.95)}
-.note{font-size:13px;color:var(--muted)}
-.card.hot .note{color:#bdbdbd}
-.empty{border:2px dashed var(--ink);border-radius:18px;padding:28px;text-align:center}
-.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:48px}
-.how div{border-top:4px solid var(--ink);padding-top:12px}
-.how h3{font-family:var(--display);font-weight:800;font-size:26px}
-footer{background:var(--ink);color:#cfcfcf;padding:28px 0;font-size:14px}
+.card.hot .meta dt{color:#b9b9b9}
+.ok{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ok);font-weight:600}
+.card.hot .ok{color:#59d99a}
+.ok svg{width:15px;height:15px}
+.acts{display:flex;gap:8px;margin-top:auto;padding-top:4px}
+.buy{flex:1;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--sign);color:var(--ink);font-family:var(--display);font-weight:800;font-size:22px;text-decoration:none;border-radius:13px;padding:12px;border:2px solid var(--ink);transition:transform .15s}
+.buy:hover{transform:translateY(-2px)}
+.buy span{transition:transform .2s}
+.buy:hover span{transform:translateX(4px)}
+.ib{width:50px;flex:none;display:grid;place-items:center;border:2px solid currentColor;border-radius:13px;background:transparent;cursor:pointer}
+.ib svg{width:22px;height:22px}
+.vid{position:relative;background:#000;aspect-ratio:9/12;display:none}
+.vid video{width:100%;height:100%;object-fit:cover;display:block}
+.card.playing .vid{display:block}
+.vid .x{position:absolute;top:10px;left:10px;background:var(--sign);border:2px solid var(--ink);border-radius:99px;padding:4px 10px;font-weight:700;cursor:pointer}
+.older{grid-column:1/-1;margin-top:8px}.older summary{list-style:none;display:inline-flex}.older summary::-webkit-details-marker{display:none}
+.empty{border:2px dashed var(--ink);border-radius:var(--r);padding:28px;text-align:center;grid-column:1/-1}
+.skel{height:330px;border-radius:var(--r);background:linear-gradient(90deg,#ece8dc 0,#f6f3ea 40%,#ece8dc 80%);background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+
+/* CTA band */
+.cta{grid-column:1/-1;background:var(--ink);color:#fff;border-radius:var(--r);padding:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;position:relative;overflow:hidden}
+.cta h3{font-family:var(--display);font-weight:800;font-size:32px;line-height:1;color:var(--sign)}
+.cta p{color:#d0d0d0;margin-top:6px;max-width:48ch}
+.cta .btn{display:inline-flex;align-items:center;gap:10px;background:var(--wa);color:#fff;text-decoration:none;font-family:var(--display);font-weight:800;font-size:22px;padding:12px 18px;border-radius:13px;border:2px solid #fff}
+.cta .btn.ig{background:var(--sign);color:var(--ink);border-color:var(--sign)}
+.cta .btn svg{width:22px;height:22px}
+
+/* how */
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.step{background:var(--card);border:2px solid var(--ink);border-radius:var(--r);padding:18px}
+.step .n{font-family:var(--display);font-weight:800;font-size:44px;line-height:1;color:var(--ink);-webkit-text-stroke:0}
+.step h3{font-family:var(--display);font-weight:800;font-size:24px;margin:6px 0 4px}
+.step p{font-size:15px;color:#3c3d41}
+section.block{padding:52px 0 0}
+
+/* archive */
+.arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:14px}
+.month{border:2px solid var(--ink);border-radius:var(--r);padding:18px;background:var(--sign)}
+.month h3{font-family:var(--display);font-weight:800;font-size:28px;text-transform:capitalize}
+.month .big{font-family:var(--display);font-weight:800;font-size:54px;line-height:1}
+.month p{font-size:15px}
+
+/* faq */
+.faq{margin-top:14px;display:grid;gap:10px}
+.faq details{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 18px}
+.faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::after{content:"+";font-family:var(--display);font-weight:800;font-size:26px;line-height:.8;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin-top:8px;color:#3c3d41}
+
+footer{margin-top:60px;background:var(--ink);color:#c9c9c9;padding:34px 0 40px;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
 footer a{color:var(--sign)}
-@media (max-width:480px){.route{font-size:30px}.price b{font-size:46px}.top{padding:14px 0}.logo{font-size:30px}}
+footer .logo{color:#fff;margin-bottom:8px}
+footer .logo i{background:var(--sign)}
+
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,120px);background:var(--ink);color:var(--sign);padding:10px 16px;border-radius:12px;font-weight:600;z-index:50;transition:transform .3s}
+.toast.on{transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:10px;padding-top:24px;padding-bottom:18px}
+  .map{max-width:520px;margin:0 auto;aspect-ratio:1000/640}
+  .stats .wrap{grid-template-columns:repeat(2,1fr)}
+  .how{grid-template-columns:1fr 1fr}
+  footer .wrap{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .nav .wrap{height:54px}.logo{font-size:27px}
+  .navr .pill .t{display:none}
+  h1{font-size:42px;margin:12px 0 8px}
+  .hm{display:none}
+  .airports small{display:none}
+  .lead{font-size:17px}
+  .hero{isolation:isolate}
+  .map{position:absolute;right:-90px;top:40px;width:430px;opacity:.25;z-index:-1;pointer-events:none}
+  .maplegend,.map text{display:none}
+  .stats .wrap{grid-template-columns:repeat(4,1fr);gap:6px;padding-top:14px;padding-bottom:14px}
+  .stat b{font-size:28px!important}.stat span{font-size:11px;line-height:1.15;display:block}
+  .lead{font-size:16px}
+  .buy{font-size:20px}
+  .how{grid-template-columns:1fr}
+  .route{font-size:30px}.price b{font-size:50px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .card{opacity:1;transform:none}.card .off{transform:rotate(-12deg)}
+  .map .arc{stroke-dashoffset:0}
+}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <div class="top">
-      <a class="logo" href="/"><i></i>letovka</a>
-      <a class="ig" href="https://www.instagram.com/letovka.cz/" rel="noopener">@letovka.cz</a>
-    </div>
-    <section class="hero">
-      <h1>Akční zpáteční letenky z Česka a okolí</h1>
-      <p>Každý den hlídáme ceny z našich i okolních letišť. Sem dáváme jen ověřené akce – zpáteční, pro 1 osobu, se srovnáním s běžnou cenou.</p>
-      <div class="chips"><span class="chip">PRG</span><span class="chip">BRQ</span><span class="chip">OSR</span><span class="chip">VIE</span><span class="chip">BTS</span><span class="chip">KTW</span><span class="chip">KRK</span><span class="chip">WRO</span></div>
-    </section>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="/" aria-label="Letovka – úvod"><i></i>letovka</a>
+  <div class="navr">
+    <a class="pill" id="navWa" href="#" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span class="t">WhatsApp</span></a>
+    <a class="pill solid" href="https://www.instagram.com/letovka.cz/" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span class="t">@letovka.cz</span></a>
   </div>
-</header>
+</div></nav>
+
+<div class="ticker" aria-hidden="true"><div class="track" id="ticker"><span>Načítám aktuální dealy…</span></div></div>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow mono"><span class="dot"></span><span id="live">Hlídáme ceny každý den</span></span>
+    <h1>Levné zpáteční letenky z <em>Česka a okolí</em></h1>
+    <p class="lead">Každý den procházíme ceny z 8 letišť ve tvém okolí.<span class="hm"> Ukazujeme jen ověřené akce – zpáteční, za 1 osobu a se srovnáním s běžnou cenou.</span></p>
+    <div class="airports" id="airports" role="group" aria-label="Odkud letíš">
+      <small>Odkud letíš? Vybereš a ukážeme jen dealy z tvého letiště.</small>
+    </div>
+  </div>
+  <div class="map" id="map" aria-hidden="true">
+    <svg viewBox="0 0 1000 760" preserveAspectRatio="xMidYMid meet"><path class="land" d="M0 0h0M15 0h0M30 0h0M583 0h0M628 0h0M658 0h0M673 0h0M687 0h0M702 0h0M717 0h0M568 15h0M583 15h0M598 15h0M613 15h0M628 15h0M643 15h0M658 15h0M673 15h0M687 15h0M702 15h0M717 15h0M732 15h0M747 15h0M762 15h0M792 15h0M986 15h0M568 30h0M583 30h0M598 30h0M613 30h0M628 30h0M643 30h0M658 30h0M673 30h0M687 30h0M702 30h0M717 30h0M732 30h0M747 30h0M762 30h0M777 30h0M792 30h0M807 30h0M822 30h0M837 30h0M927 30h0M553 45h0M568 45h0M583 45h0M598 45h0M613 45h0M628 45h0M643 45h0M658 45h0M673 45h0M687 45h0M702 45h0M717 45h0M732 45h0M747 45h0M762 45h0M777 45h0M792 45h0M807 45h0M822 45h0M837 45h0M852 45h0M867 45h0M927 45h0M942 45h0M986 45h0M538 60h0M553 60h0M568 60h0M583 60h0M598 60h0M613 60h0M628 60h0M643 60h0M658 60h0M673 60h0M687 60h0M702 60h0M717 60h0M732 60h0M747 60h0M762 60h0M777 60h0M792 60h0M807 60h0M822 60h0M837 60h0M852 60h0M867 60h0M882 60h0M927 60h0M942 60h0M971 60h0M986 60h0M30 75h0M120 75h0M523 75h0M538 75h0M553 75h0M568 75h0M583 75h0M598 75h0M613 75h0M628 75h0M643 75h0M658 75h0M673 75h0M687 75h0M702 75h0M717 75h0M732 75h0M747 75h0M762 75h0M777 75h0M837 75h0M852 75h0M897 75h0M912 75h0M927 75h0M942 75h0M956 75h0M971 75h0M986 75h0M15 90h0M45 90h0M75 90h0M90 90h0M105 90h0M120 90h0M135 90h0M149 90h0M508 90h0M523 90h0M538 90h0M553 90h0M568 90h0M583 90h0M598 90h0M613 90h0M673 90h0M687 90h0M702 90h0M717 90h0M732 90h0M747 90h0M762 90h0M777 90h0M792 90h0M867 90h0M882 90h0M897 90h0M912 90h0M927 90h0M942 90h0M956 90h0M971 90h0M986 90h0M15 105h0M45 105h0M60 105h0M75 105h0M90 105h0M105 105h0M120 105h0M135 105h0M493 105h0M508 105h0M523 105h0M538 105h0M553 105h0M568 105h0M583 105h0M598 105h0M613 105h0M673 105h0M687 105h0M702 105h0M717 105h0M732 105h0M747 105h0M762 105h0M777 105h0M792 105h0M822 105h0M837 105h0M882 105h0M897 105h0M912 105h0M927 105h0M942 105h0M956 105h0M971 105h0M986 105h0M45 120h0M60 120h0M75 120h0M90 120h0M105 120h0M478 120h0M493 120h0M508 120h0M523 120h0M538 120h0M553 120h0M568 120h0M583 120h0M598 120h0M658 120h0M673 120h0M687 120h0M702 120h0M717 120h0M732 120h0M747 120h0M762 120h0M777 120h0M792 120h0M807 120h0M852 120h0M867 120h0M882 120h0M897 120h0M912 120h0M927 120h0M942 120h0M956 120h0M971 120h0M986 120h0M448 135h0M463 135h0M478 135h0M493 135h0M508 135h0M523 135h0M538 135h0M553 135h0M568 135h0M583 135h0M643 135h0M658 135h0M673 135h0M687 135h0M702 135h0M717 135h0M732 135h0M747 135h0M762 135h0M777 135h0M792 135h0M807 135h0M822 135h0M837 135h0M852 135h0M867 135h0M882 135h0M897 135h0M912 135h0M927 135h0M942 135h0M956 135h0M971 135h0M986 135h0M418 149h0M433 149h0M448 149h0M463 149h0M478 149h0M493 149h0M508 149h0M523 149h0M538 149h0M553 149h0M568 149h0M628 149h0M643 149h0M658 149h0M673 149h0M687 149h0M702 149h0M717 149h0M732 149h0M747 149h0M762 149h0M777 149h0M792 149h0M807 149h0M822 149h0M837 149h0M852 149h0M867 149h0M882 149h0M897 149h0M912 149h0M927 149h0M942 149h0M956 149h0M971 149h0M986 149h0M404 164h0M418 164h0M433 164h0M448 164h0M463 164h0M478 164h0M493 164h0M508 164h0M523 164h0M538 164h0M553 164h0M628 164h0M643 164h0M658 164h0M673 164h0M687 164h0M702 164h0M717 164h0M732 164h0M747 164h0M762 164h0M777 164h0M792 164h0M807 164h0M822 164h0M837 164h0M852 164h0M867 164h0M882 164h0M897 164h0M912 164h0M927 164h0M942 164h0M956 164h0M971 164h0M986 164h0M404 179h0M418 179h0M433 179h0M448 179h0M463 179h0M478 179h0M493 179h0M508 179h0M523 179h0M538 179h0M553 179h0M628 179h0M643 179h0M658 179h0M673 179h0M687 179h0M702 179h0M717 179h0M732 179h0M747 179h0M762 179h0M777 179h0M792 179h0M807 179h0M822 179h0M837 179h0M852 179h0M867 179h0M882 179h0M897 179h0M912 179h0M927 179h0M942 179h0M956 179h0M971 179h0M986 179h0M314 194h0M404 194h0M418 194h0M433 194h0M448 194h0M463 194h0M478 194h0M493 194h0M508 194h0M523 194h0M538 194h0M553 194h0M568 194h0M643 194h0M658 194h0M673 194h0M732 194h0M747 194h0M762 194h0M777 194h0M792 194h0M807 194h0M822 194h0M837 194h0M852 194h0M867 194h0M882 194h0M897 194h0M912 194h0M927 194h0M942 194h0M956 194h0M971 194h0M986 194h0M404 209h0M418 209h0M433 209h0M448 209h0M463 209h0M478 209h0M493 209h0M508 209h0M523 209h0M538 209h0M553 209h0M568 209h0M687 209h0M717 209h0M732 209h0M747 209h0M762 209h0M777 209h0M792 209h0M807 209h0M822 209h0M837 209h0M852 209h0M867 209h0M882 209h0M897 209h0M912 209h0M927 209h0M942 209h0M956 209h0M971 209h0M986 209h0M418 224h0M433 224h0M448 224h0M493 224h0M508 224h0M523 224h0M538 224h0M553 224h0M658 224h0M673 224h0M687 224h0M702 224h0M717 224h0M732 224h0M747 224h0M762 224h0M777 224h0M792 224h0M807 224h0M822 224h0M837 224h0M852 224h0M867 224h0M882 224h0M897 224h0M912 224h0M927 224h0M942 224h0M956 224h0M971 224h0M986 224h0M239 239h0M269 239h0M493 239h0M508 239h0M523 239h0M538 239h0M553 239h0M628 239h0M673 239h0M687 239h0M702 239h0M717 239h0M732 239h0M747 239h0M762 239h0M777 239h0M792 239h0M807 239h0M822 239h0M837 239h0M852 239h0M867 239h0M882 239h0M897 239h0M912 239h0M927 239h0M942 239h0M956 239h0M971 239h0M986 239h0M254 254h0M269 254h0M284 254h0M299 254h0M463 254h0M508 254h0M523 254h0M538 254h0M553 254h0M583 254h0M628 254h0M673 254h0M687 254h0M702 254h0M717 254h0M732 254h0M747 254h0M762 254h0M777 254h0M792 254h0M807 254h0M822 254h0M837 254h0M852 254h0M867 254h0M882 254h0M897 254h0M912 254h0M927 254h0M942 254h0M956 254h0M971 254h0M986 254h0M254 269h0M269 269h0M284 269h0M448 269h0M463 269h0M478 269h0M508 269h0M523 269h0M538 269h0M553 269h0M628 269h0M643 269h0M658 269h0M673 269h0M687 269h0M702 269h0M717 269h0M732 269h0M747 269h0M762 269h0M777 269h0M792 269h0M807 269h0M822 269h0M837 269h0M852 269h0M867 269h0M882 269h0M897 269h0M912 269h0M927 269h0M942 269h0M956 269h0M971 269h0M986 269h0M269 284h0M284 284h0M299 284h0M448 284h0M463 284h0M493 284h0M508 284h0M628 284h0M643 284h0M658 284h0M673 284h0M687 284h0M702 284h0M717 284h0M732 284h0M747 284h0M762 284h0M777 284h0M792 284h0M807 284h0M822 284h0M837 284h0M852 284h0M867 284h0M882 284h0M897 284h0M912 284h0M927 284h0M942 284h0M956 284h0M971 284h0M986 284h0M224 299h0M239 299h0M269 299h0M284 299h0M299 299h0M314 299h0M478 299h0M493 299h0M628 299h0M643 299h0M658 299h0M673 299h0M687 299h0M702 299h0M717 299h0M732 299h0M747 299h0M762 299h0M777 299h0M792 299h0M807 299h0M822 299h0M837 299h0M852 299h0M867 299h0M882 299h0M897 299h0M912 299h0M927 299h0M942 299h0M956 299h0M971 299h0M986 299h0M209 314h0M224 314h0M239 314h0M254 314h0M299 314h0M314 314h0M463 314h0M478 314h0M508 314h0M553 314h0M568 314h0M583 314h0M598 314h0M613 314h0M628 314h0M643 314h0M658 314h0M673 314h0M687 314h0M702 314h0M717 314h0M732 314h0M747 314h0M762 314h0M777 314h0M792 314h0M807 314h0M822 314h0M837 314h0M852 314h0M867 314h0M882 314h0M897 314h0M912 314h0M927 314h0M942 314h0M956 314h0M971 314h0M986 314h0M209 329h0M224 329h0M239 329h0M299 329h0M314 329h0M329 329h0M433 329h0M448 329h0M463 329h0M478 329h0M493 329h0M508 329h0M523 329h0M538 329h0M553 329h0M568 329h0M583 329h0M598 329h0M613 329h0M628 329h0M643 329h0M658 329h0M673 329h0M687 329h0M702 329h0M717 329h0M732 329h0M747 329h0M762 329h0M777 329h0M792 329h0M807 329h0M822 329h0M837 329h0M852 329h0M867 329h0M882 329h0M897 329h0M912 329h0M927 329h0M942 329h0M956 329h0M971 329h0M986 329h0M209 344h0M224 344h0M239 344h0M284 344h0M299 344h0M314 344h0M329 344h0M344 344h0M404 344h0M418 344h0M433 344h0M448 344h0M463 344h0M478 344h0M493 344h0M508 344h0M523 344h0M538 344h0M553 344h0M568 344h0M583 344h0M598 344h0M613 344h0M628 344h0M643 344h0M658 344h0M673 344h0M687 344h0M702 344h0M717 344h0M732 344h0M747 344h0M762 344h0M777 344h0M792 344h0M807 344h0M822 344h0M837 344h0M852 344h0M867 344h0M882 344h0M897 344h0M912 344h0M927 344h0M942 344h0M956 344h0M971 344h0M986 344h0M209 359h0M224 359h0M269 359h0M284 359h0M299 359h0M314 359h0M329 359h0M344 359h0M389 359h0M404 359h0M418 359h0M433 359h0M448 359h0M463 359h0M478 359h0M493 359h0M508 359h0M523 359h0M538 359h0M553 359h0M568 359h0M583 359h0M598 359h0M613 359h0M628 359h0M643 359h0M658 359h0M673 359h0M687 359h0M702 359h0M717 359h0M732 359h0M747 359h0M762 359h0M777 359h0M792 359h0M807 359h0M822 359h0M837 359h0M852 359h0M867 359h0M882 359h0M897 359h0M912 359h0M927 359h0M942 359h0M956 359h0M971 359h0M986 359h0M299 374h0M314 374h0M329 374h0M344 374h0M374 374h0M389 374h0M404 374h0M418 374h0M433 374h0M448 374h0M463 374h0M478 374h0M493 374h0M508 374h0M523 374h0M538 374h0M553 374h0M568 374h0M583 374h0M598 374h0M613 374h0M628 374h0M643 374h0M658 374h0M673 374h0M687 374h0M702 374h0M717 374h0M732 374h0M747 374h0M762 374h0M777 374h0M792 374h0M807 374h0M822 374h0M837 374h0M852 374h0M867 374h0M882 374h0M897 374h0M912 374h0M927 374h0M942 374h0M956 374h0M971 374h0M986 374h0M269 389h0M284 389h0M359 389h0M374 389h0M389 389h0M404 389h0M418 389h0M433 389h0M448 389h0M463 389h0M478 389h0M493 389h0M508 389h0M523 389h0M538 389h0M553 389h0M568 389h0M583 389h0M598 389h0M613 389h0M628 389h0M643 389h0M658 389h0M673 389h0M687 389h0M702 389h0M717 389h0M732 389h0M747 389h0M762 389h0M777 389h0M792 389h0M807 389h0M822 389h0M837 389h0M852 389h0M867 389h0M882 389h0M897 389h0M912 389h0M927 389h0M942 389h0M956 389h0M971 389h0M986 389h0M344 404h0M359 404h0M374 404h0M389 404h0M404 404h0M418 404h0M433 404h0M448 404h0M463 404h0M478 404h0M493 404h0M508 404h0M523 404h0M538 404h0M553 404h0M568 404h0M583 404h0M598 404h0M613 404h0M628 404h0M643 404h0M658 404h0M673 404h0M687 404h0M702 404h0M717 404h0M732 404h0M747 404h0M762 404h0M777 404h0M792 404h0M807 404h0M822 404h0M837 404h0M852 404h0M867 404h0M882 404h0M897 404h0M912 404h0M927 404h0M942 404h0M956 404h0M971 404h0M986 404h0M314 418h0M329 418h0M344 418h0M359 418h0M374 418h0M389 418h0M404 418h0M418 418h0M433 418h0M448 418h0M463 418h0M478 418h0M493 418h0M508 418h0M523 418h0M538 418h0M553 418h0M568 418h0M583 418h0M598 418h0M613 418h0M628 418h0M643 418h0M658 418h0M673 418h0M687 418h0M702 418h0M717 418h0M732 418h0M747 418h0M762 418h0M777 418h0M792 418h0M807 418h0M822 418h0M837 418h0M852 418h0M867 418h0M882 418h0M897 418h0M912 418h0M927 418h0M942 418h0M956 418h0M971 418h0M986 418h0M284 433h0M299 433h0M314 433h0M329 433h0M344 433h0M359 433h0M374 433h0M389 433h0M404 433h0M418 433h0M433 433h0M448 433h0M463 433h0M478 433h0M493 433h0M508 433h0M523 433h0M538 433h0M553 433h0M568 433h0M583 433h0M598 433h0M613 433h0M628 433h0M643 433h0M658 433h0M673 433h0M687 433h0M702 433h0M717 433h0M732 433h0M747 433h0M762 433h0M777 433h0M792 433h0M807 433h0M822 433h0M837 433h0M852 433h0M867 433h0M882 433h0M897 433h0M912 433h0M927 433h0M942 433h0M956 433h0M971 433h0M986 433h0M314 448h0M329 448h0M344 448h0M359 448h0M374 448h0M389 448h0M404 448h0M418 448h0M433 448h0M448 448h0M463 448h0M478 448h0M493 448h0M508 448h0M523 448h0M538 448h0M553 448h0M568 448h0M583 448h0M598 448h0M613 448h0M628 448h0M643 448h0M658 448h0M673 448h0M687 448h0M702 448h0M717 448h0M732 448h0M747 448h0M762 448h0M777 448h0M792 448h0M807 448h0M822 448h0M837 448h0M852 448h0M867 448h0M882 448h0M897 448h0M912 448h0M927 448h0M942 448h0M956 448h0M971 448h0M986 448h0M314 463h0M329 463h0M344 463h0M359 463h0M374 463h0M389 463h0M404 463h0M418 463h0M433 463h0M448 463h0M463 463h0M478 463h0M493 463h0M508 463h0M523 463h0M538 463h0M553 463h0M568 463h0M583 463h0M598 463h0M613 463h0M628 463h0M643 463h0M658 463h0M673 463h0M687 463h0M702 463h0M717 463h0M732 463h0M747 463h0M762 463h0M777 463h0M792 463h0M807 463h0M852 463h0M867 463h0M882 463h0M897 463h0M912 463h0M927 463h0M942 463h0M956 463h0M971 463h0M986 463h0M329 478h0M344 478h0M359 478h0M374 478h0M389 478h0M404 478h0M418 478h0M433 478h0M448 478h0M463 478h0M478 478h0M493 478h0M508 478h0M523 478h0M538 478h0M553 478h0M568 478h0M583 478h0M598 478h0M613 478h0M628 478h0M643 478h0M658 478h0M673 478h0M687 478h0M702 478h0M717 478h0M732 478h0M792 478h0M852 478h0M867 478h0M882 478h0M897 478h0M912 478h0M927 478h0M942 478h0M956 478h0M971 478h0M986 478h0M329 493h0M344 493h0M359 493h0M374 493h0M389 493h0M404 493h0M418 493h0M433 493h0M448 493h0M463 493h0M478 493h0M493 493h0M523 493h0M538 493h0M553 493h0M568 493h0M583 493h0M598 493h0M613 493h0M628 493h0M643 493h0M658 493h0M673 493h0M687 493h0M702 493h0M717 493h0M777 493h0M792 493h0M807 493h0M837 493h0M852 493h0M867 493h0M882 493h0M897 493h0M912 493h0M927 493h0M942 493h0M956 493h0M971 493h0M986 493h0M329 508h0M344 508h0M359 508h0M374 508h0M389 508h0M404 508h0M418 508h0M433 508h0M448 508h0M463 508h0M478 508h0M493 508h0M538 508h0M553 508h0M568 508h0M583 508h0M598 508h0M613 508h0M628 508h0M643 508h0M658 508h0M673 508h0M687 508h0M702 508h0M717 508h0M852 508h0M867 508h0M882 508h0M897 508h0M912 508h0M927 508h0M942 508h0M956 508h0M971 508h0M986 508h0M329 523h0M344 523h0M359 523h0M374 523h0M389 523h0M404 523h0M418 523h0M478 523h0M493 523h0M508 523h0M553 523h0M568 523h0M583 523h0M598 523h0M613 523h0M628 523h0M643 523h0M658 523h0M673 523h0M687 523h0M702 523h0M867 523h0M882 523h0M897 523h0M912 523h0M927 523h0M942 523h0M956 523h0M971 523h0M986 523h0M224 538h0M239 538h0M254 538h0M269 538h0M284 538h0M299 538h0M314 538h0M329 538h0M344 538h0M359 538h0M374 538h0M418 538h0M478 538h0M493 538h0M508 538h0M568 538h0M583 538h0M598 538h0M613 538h0M628 538h0M643 538h0M658 538h0M673 538h0M687 538h0M702 538h0M882 538h0M897 538h0M912 538h0M927 538h0M942 538h0M956 538h0M971 538h0M986 538h0M224 553h0M239 553h0M254 553h0M269 553h0M284 553h0M299 553h0M314 553h0M329 553h0M344 553h0M359 553h0M374 553h0M448 553h0M493 553h0M508 553h0M523 553h0M598 553h0M613 553h0M628 553h0M643 553h0M658 553h0M673 553h0M687 553h0M702 553h0M897 553h0M912 553h0M927 553h0M942 553h0M956 553h0M971 553h0M986 553h0M224 568h0M239 568h0M254 568h0M269 568h0M284 568h0M299 568h0M314 568h0M329 568h0M344 568h0M359 568h0M508 568h0M523 568h0M538 568h0M598 568h0M613 568h0M628 568h0M643 568h0M658 568h0M673 568h0M687 568h0M702 568h0M762 568h0M777 568h0M792 568h0M807 568h0M897 568h0M912 568h0M927 568h0M942 568h0M956 568h0M971 568h0M986 568h0M224 583h0M239 583h0M254 583h0M269 583h0M284 583h0M299 583h0M314 583h0M329 583h0M344 583h0M448 583h0M538 583h0M553 583h0M568 583h0M598 583h0M613 583h0M628 583h0M643 583h0M687 583h0M747 583h0M762 583h0M777 583h0M792 583h0M807 583h0M822 583h0M837 583h0M852 583h0M867 583h0M882 583h0M897 583h0M912 583h0M927 583h0M942 583h0M956 583h0M971 583h0M986 583h0M224 598h0M239 598h0M254 598h0M269 598h0M284 598h0M299 598h0M314 598h0M329 598h0M389 598h0M448 598h0M538 598h0M553 598h0M613 598h0M628 598h0M673 598h0M687 598h0M702 598h0M717 598h0M732 598h0M747 598h0M762 598h0M777 598h0M792 598h0M807 598h0M822 598h0M837 598h0M852 598h0M867 598h0M882 598h0M897 598h0M912 598h0M927 598h0M942 598h0M956 598h0M971 598h0M986 598h0M209 613h0M224 613h0M239 613h0M254 613h0M269 613h0M284 613h0M299 613h0M314 613h0M329 613h0M448 613h0M553 613h0M613 613h0M628 613h0M643 613h0M702 613h0M717 613h0M732 613h0M747 613h0M762 613h0M777 613h0M792 613h0M807 613h0M822 613h0M837 613h0M852 613h0M867 613h0M882 613h0M897 613h0M912 613h0M927 613h0M942 613h0M956 613h0M971 613h0M986 613h0M224 628h0M239 628h0M254 628h0M269 628h0M284 628h0M299 628h0M314 628h0M329 628h0M553 628h0M628 628h0M643 628h0M687 628h0M702 628h0M717 628h0M732 628h0M747 628h0M762 628h0M777 628h0M792 628h0M807 628h0M822 628h0M837 628h0M852 628h0M867 628h0M882 628h0M897 628h0M912 628h0M927 628h0M942 628h0M956 628h0M971 628h0M986 628h0M224 643h0M239 643h0M254 643h0M269 643h0M284 643h0M299 643h0M314 643h0M508 643h0M523 643h0M628 643h0M702 643h0M717 643h0M732 643h0M747 643h0M762 643h0M777 643h0M792 643h0M807 643h0M822 643h0M837 643h0M852 643h0M867 643h0M882 643h0M897 643h0M912 643h0M927 643h0M942 643h0M956 643h0M971 643h0M986 643h0M254 658h0M269 658h0M284 658h0M299 658h0M418 658h0M433 658h0M463 658h0M673 658h0M702 658h0M717 658h0M732 658h0M747 658h0M762 658h0M777 658h0M792 658h0M807 658h0M822 658h0M837 658h0M852 658h0M867 658h0M882 658h0M897 658h0M912 658h0M927 658h0M942 658h0M956 658h0M971 658h0M986 658h0M254 673h0M344 673h0M359 673h0M374 673h0M389 673h0M404 673h0M418 673h0M433 673h0M448 673h0M463 673h0M732 673h0M777 673h0M822 673h0M837 673h0M852 673h0M867 673h0M882 673h0M897 673h0M912 673h0M927 673h0M942 673h0M956 673h0M971 673h0M986 673h0M254 687h0M329 687h0M344 687h0M359 687h0M374 687h0M389 687h0M404 687h0M418 687h0M433 687h0M448 687h0M463 687h0M478 687h0M822 687h0M837 687h0M852 687h0M867 687h0M882 687h0M897 687h0M912 687h0M927 687h0M942 687h0M956 687h0M971 687h0M986 687h0M254 702h0M269 702h0M284 702h0M299 702h0M314 702h0M329 702h0M344 702h0M359 702h0M374 702h0M389 702h0M404 702h0M418 702h0M433 702h0M448 702h0M463 702h0M777 702h0M822 702h0M837 702h0M852 702h0M867 702h0M882 702h0M897 702h0M912 702h0M927 702h0M942 702h0M956 702h0M971 702h0M986 702h0M254 717h0M269 717h0M284 717h0M299 717h0M314 717h0M329 717h0M344 717h0M359 717h0M374 717h0M389 717h0M404 717h0M418 717h0M433 717h0M448 717h0M463 717h0M822 717h0M837 717h0M852 717h0M867 717h0M882 717h0M897 717h0M912 717h0M927 717h0M942 717h0M956 717h0M971 717h0M986 717h0M224 732h0M239 732h0M254 732h0M269 732h0M284 732h0M299 732h0M314 732h0M329 732h0M344 732h0M359 732h0M374 732h0M389 732h0M404 732h0M418 732h0M433 732h0M448 732h0M463 732h0M478 732h0M807 732h0M822 732h0M837 732h0M852 732h0M867 732h0M882 732h0M897 732h0M912 732h0M927 732h0M942 732h0M956 732h0M971 732h0M986 732h0M224 747h0M239 747h0M254 747h0M269 747h0M284 747h0M299 747h0M314 747h0M329 747h0M344 747h0M359 747h0M374 747h0M389 747h0M404 747h0M418 747h0M433 747h0M448 747h0M463 747h0M478 747h0M493 747h0M508 747h0M523 747h0M613 747h0M628 747h0M807 747h0M822 747h0M837 747h0M852 747h0M867 747h0M882 747h0M897 747h0M912 747h0M927 747h0M942 747h0M956 747h0M971 747h0M986 747h0M209 762h0M224 762h0M239 762h0M254 762h0M269 762h0M284 762h0M299 762h0M314 762h0M329 762h0M344 762h0M359 762h0M374 762h0M389 762h0M404 762h0M418 762h0M433 762h0M448 762h0M463 762h0M478 762h0M493 762h0M508 762h0M523 762h0M538 762h0M613 762h0M628 762h0M643 762h0M658 762h0M807 762h0M822 762h0M837 762h0M852 762h0M867 762h0M882 762h0M897 762h0M912 762h0M927 762h0M942 762h0M956 762h0M971 762h0M986 762h0M209 777h0M224 777h0M239 777h0M254 777h0M269 777h0M284 777h0M299 777h0M314 777h0M329 777h0M344 777h0M359 777h0M374 777h0M389 777h0M404 777h0M418 777h0M433 777h0M448 777h0M463 777h0M478 777h0M493 777h0M508 777h0M523 777h0M538 777h0M553 777h0M613 777h0M628 777h0M643 777h0M658 777h0M673 777h0M687 777h0M702 777h0M732 777h0M747 777h0M762 777h0M777 777h0M792 777h0M807 777h0M822 777h0M837 777h0M852 777h0M867 777h0M882 777h0M897 777h0M912 777h0M927 777h0M942 777h0M956 777h0M971 777h0M986 777h0M209 792h0M224 792h0M239 792h0M254 792h0M269 792h0M284 792h0M299 792h0M314 792h0M329 792h0M344 792h0M359 792h0M374 792h0M389 792h0M404 792h0M418 792h0M433 792h0M448 792h0M463 792h0M478 792h0M493 792h0M508 792h0M523 792h0M538 792h0M553 792h0M568 792h0M583 792h0M598 792h0M613 792h0M628 792h0M643 792h0M658 792h0M673 792h0M687 792h0M702 792h0M717 792h0M732 792h0M747 792h0M762 792h0M777 792h0M792 792h0M807 792h0M822 792h0M837 792h0M852 792h0M867 792h0M882 792h0M897 792h0M912 792h0M927 792h0M942 792h0M956 792h0M971 792h0M209 807h0M224 807h0M239 807h0M254 807h0M269 807h0M284 807h0M299 807h0M314 807h0M329 807h0M344 807h0M359 807h0M374 807h0M389 807h0M404 807h0M418 807h0M433 807h0M448 807h0M463 807h0M478 807h0M493 807h0M508 807h0M523 807h0M538 807h0M553 807h0M568 807h0M583 807h0M598 807h0M613 807h0M628 807h0M643 807h0M658 807h0M673 807h0M687 807h0M702 807h0M717 807h0M732 807h0M747 807h0M762 807h0M777 807h0M792 807h0M807 807h0M822 807h0M837 807h0M852 807h0M867 807h0M882 807h0M897 807h0M912 807h0M927 807h0M942 807h0M956 807h0M971 807h0M194 822h0M209 822h0M224 822h0M239 822h0M254 822h0M269 822h0M284 822h0M299 822h0M314 822h0M329 822h0M344 822h0M359 822h0M374 822h0M389 822h0M404 822h0M418 822h0M433 822h0M448 822h0M463 822h0M478 822h0M493 822h0M508 822h0M523 822h0M538 822h0M553 822h0M568 822h0M583 822h0M598 822h0M613 822h0M628 822h0M643 822h0M658 822h0M673 822h0M687 822h0M702 822h0M717 822h0M732 822h0M747 822h0M762 822h0M777 822h0M792 822h0M807 822h0M822 822h0M837 822h0M852 822h0M867 822h0M882 822h0M897 822h0M912 822h0M927 822h0M942 822h0M956 822h0M971 822h0M179 837h0M194 837h0M209 837h0M224 837h0M239 837h0M254 837h0M269 837h0M284 837h0M299 837h0M314 837h0M329 837h0M344 837h0M359 837h0M374 837h0M389 837h0M404 837h0M418 837h0M433 837h0M448 837h0M463 837h0M478 837h0M493 837h0M508 837h0M523 837h0M538 837h0M553 837h0M568 837h0M583 837h0M598 837h0M613 837h0M628 837h0M643 837h0M658 837h0M673 837h0M687 837h0M702 837h0M717 837h0M732 837h0M747 837h0M762 837h0M777 837h0M792 837h0M807 837h0M822 837h0M837 837h0M852 837h0M867 837h0M882 837h0M897 837h0M912 837h0M927 837h0M942 837h0M956 837h0M971 837h0M164 852h0M179 852h0M194 852h0M209 852h0M224 852h0M239 852h0M254 852h0M269 852h0M284 852h0M299 852h0M314 852h0M329 852h0M344 852h0M359 852h0M374 852h0M389 852h0M404 852h0M418 852h0M433 852h0M448 852h0M463 852h0M478 852h0M493 852h0M508 852h0M523 852h0M538 852h0M553 852h0M568 852h0M583 852h0M598 852h0M613 852h0M628 852h0M643 852h0M658 852h0M673 852h0M687 852h0M702 852h0M717 852h0M732 852h0M747 852h0M762 852h0M777 852h0M822 852h0M837 852h0M852 852h0M867 852h0M882 852h0M897 852h0M912 852h0M927 852h0M942 852h0M956 852h0M971 852h0M986 852h0M149 867h0M164 867h0M179 867h0M194 867h0M209 867h0M224 867h0M239 867h0M254 867h0M269 867h0M284 867h0M299 867h0M314 867h0M329 867h0M344 867h0M359 867h0M374 867h0M389 867h0M404 867h0M418 867h0M433 867h0M448 867h0M463 867h0M478 867h0M493 867h0M508 867h0M523 867h0M538 867h0M553 867h0M568 867h0M583 867h0M598 867h0M613 867h0M628 867h0M643 867h0M658 867h0M673 867h0M687 867h0M702 867h0M717 867h0M732 867h0M747 867h0M762 867h0M777 867h0M822 867h0M837 867h0M852 867h0M867 867h0M882 867h0M897 867h0M912 867h0M927 867h0M942 867h0M956 867h0M971 867h0M986 867h0M149 882h0M164 882h0M179 882h0M194 882h0M209 882h0M224 882h0M239 882h0M254 882h0M269 882h0M284 882h0M299 882h0M314 882h0M329 882h0M344 882h0M359 882h0M374 882h0M389 882h0M404 882h0M418 882h0M433 882h0M448 882h0M463 882h0M478 882h0M493 882h0M508 882h0M523 882h0M538 882h0M553 882h0M568 882h0M583 882h0M598 882h0M613 882h0M628 882h0M643 882h0M658 882h0M673 882h0M687 882h0M702 882h0M717 882h0M732 882h0M747 882h0M762 882h0M777 882h0M792 882h0M837 882h0M852 882h0M867 882h0M882 882h0M897 882h0M912 882h0M927 882h0M942 882h0M956 882h0M971 882h0M986 882h0"/><g id="arcs"></g></svg>
+    <span class="maplegend mono" id="maplegend">Trasy aktuálních dealů</span>
+  </div>
+</div></header>
+
+<div class="stats"><div class="wrap" id="stats">
+  <div class="stat"><b data-n="0" id="sDeals">–</b><span>aktuálních dealů</span></div>
+  <div class="stat"><b id="sDisc">–</b><span>průměrná sleva</span></div>
+  <div class="stat"><b id="sTotal">–</b><span>dealů od spuštění</span></div>
+  <div class="stat"><b id="sDest">–</b><span>destinací</span></div>
+</div></div>
 
 <main class="wrap">
-  <div class="bar">
-    <h2>Aktuální dealy</h2>
-    <div class="filters" id="filters" role="group" aria-label="Odletové letiště"></div>
+  <div class="sec-h" id="dealy">
+    <div><h2>Aktuální dealy</h2><p class="sub" id="cnt">Ceny ověřujeme v Google Flights. Mohou se rychle změnit.</p></div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Řazení">
+        <button type="button" data-s="new" aria-pressed="true">Nejnovější</button>
+        <button type="button" data-s="cheap" aria-pressed="false">Nejlevnější</button>
+        <button type="button" data-s="disc" aria-pressed="false">Sleva</button>
+      </div>
+    </div>
   </div>
-  <div class="grid" id="grid"><div class="empty">Načítám aktuální dealy…</div></div>
+  <div class="grid" id="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
 
-  <section class="how">
-    <div><h3>Ověřené ceny</h3><p>Každou akci kontrolujeme proti aktuálním cenám a běžné ceně na trase. Žádné vymyšlené slevy.</p></div>
-    <div><h3>Jen zpáteční</h3><p>Ceny jsou vždy za zpáteční letenku pro 1 osobu v Kč. Za zavazadla si aerolinky obvykle účtují zvlášť.</p></div>
-    <div><h3>Rychle pryč</h3><p>Akční ceny často zmizí do pár hodin. Nejrychlejší upozornění najdeš na Instagramu <a href="https://www.instagram.com/letovka.cz/">@letovka.cz</a>.</p></div>
+  <section class="block" id="jak">
+    <h2>Jak vybíráme dealy</h2>
+    <p class="sub">Žádné vymyšlené slevy. Každá akce projde stejným sítem.</p>
+    <div class="how">
+      <div class="step"><div class="n">01</div><h3>Hlídáme 8 letišť</h3><p>Praha, Brno, Ostrava, Vídeň, Bratislava, Katovice, Krakov a Vratislav – každé ráno tisíce zpátečních kombinací.</p></div>
+      <div class="step"><div class="n">02</div><h3>Srovnáme s běžnou cenou</h3><p>Sleva se počítá proti obvyklé ceně na trase (naše historie cen a cenové pásmo Google), ne proti vymyšlené „původní“ ceně.</p></div>
+      <div class="step"><div class="n">03</div><h3>Ověříme živě</h3><p>Než deal zveřejníme, zkontrolujeme cenu v Google Flights. Čas ověření najdeš u každé karty.</p></div>
+      <div class="step"><div class="n">04</div><h3>Jen zpáteční</h3><p>Cena je vždy za zpáteční letenku pro 1 osobu v Kč. Zavazadla si aerolinky obvykle účtují zvlášť.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="archiv" hidden>
+    <h2>Co jsme už našli</h2>
+    <p class="sub">Přehled dealů, které jsme zveřejnili. Akce se opakují – sleduj, ať ti příští neuteče.</p>
+    <div class="arch" id="arch"></div>
+  </section>
+
+  <section class="block" id="faq">
+    <h2>Časté otázky</h2>
+    <div class="faq">
+      <details><summary>Kde letenku koupím?</summary><p>Tlačítko „Koupit“ tě pošle do vyhledávače Kiwi.com s předvyplněnou trasou a termínem. Letenku kupuješ přímo tam, my u nákupu nejsme a tvoje údaje nevidíme.</p></details>
+      <details><summary>Proč je cena jiná, než píšete?</summary><p>Akční ceny se mění i během hodin a jsou omezené počtem míst. U každého dealu je čas, kdy jsme cenu ověřili. Zkus i sousední dny – často bývají podobně levné.</p></details>
+      <details><summary>Jsou v ceně zavazadla?</summary><p>Většinou jen malé příruční zavazadlo pod sedadlo. Kufr a větší příruční zavazadlo si u nízkonákladových aerolinek připlácíš zvlášť.</p></details>
+      <details><summary>Jak na tom vyděláváte?</summary><p>Když přes náš odkaz koupíš letenku, dostaneme od partnera malou provizi. Tobě se cena nezvyšuje. Díky tomu jsou dealy zdarma.</p></details>
+    </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <p>Letovka – akční letenky. Odkazy „Koupit“ vedou na vyhledávač letenek; z nákupu můžeme získat provizi, cena pro tebe je stejná. Ceny se mohou kdykoli změnit – ověř si je před nákupem.</p>
+<footer><div class="wrap">
+  <div>
+    <a class="logo" href="/"><i></i>letovka</a>
+    <p>Akční zpáteční letenky z Česka a okolí. Dealy hledá a ověřuje <span id="owner">Aleš Dvořák</span>.</p>
+    <p id="ico" hidden></p>
+    <p style="margin-top:10px">Odkazy „Koupit“ vedou na vyhledávač letenek Kiwi.com; z nákupu můžeme získat provizi, cena pro tebe zůstává stejná. Ceny se mohou kdykoli změnit – ověř si je před nákupem.</p>
   </div>
-</footer>
+  <div>
+    <p><b style="color:#fff">Sleduj nové dealy</b></p>
+    <p style="margin-top:6px"><a href="https://www.instagram.com/letovka.cz/">Instagram @letovka.cz</a></p>
+    <p id="footWa" hidden><a href="#">WhatsApp kanál Letovka</a></p>
+    <p id="mail" hidden></p>
+  </div>
+</div></footer>
+
+<div class="toast" id="toast" role="status"></div>
 
 <script>
-const API='https://jiivnbytmlptlizdqkil.supabase.co/rest/v1/rpc/letovka_dealy';
+/* ===== Nastavení – doplň ===== */
+const CFG={
+  WA_URL:'',            // odkaz na WhatsApp kanál, např. https://whatsapp.com/channel/XXXX
+  ICO:'',               // IČO
+  EMAIL:''              // kontaktní e-mail (nepovinné)
+};
+/* ============================= */
+const API='https://jiivnbytmlptlizdqkil.supabase.co/rest/v1/rpc/';
 const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImppaXZuYnl0bWxwdGxpemRxa2lsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQzMTA3MDAsImV4cCI6MjA5OTg4NjcwMH0.k699LUN7xZiGs43iWwm4k4tCDnQlFoeYDurMVoDrqDY';
+const P={"L0": -25, "B1": 70, "c": 0.6691306063588582, "k": 19.92635399819478, "W": 1000, "H": 897};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const kc=n=>Math.round(n).toLocaleString('cs-CZ');
 const fd=s=>{if(!s)return'';const m=String(s).match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${+m[3]}. ${+m[2]}. ${m[1]}`:s};
 const rng=(a,b)=>{a=fd(a);b=fd(b);const ya=a.match(/\s?(\d{4})$/),yb=b.match(/\s?(\d{4})$/);if(ya&&yb&&ya[1]===yb[1])a=a.replace(/\s?\d{4}$/,'');return a+' – '+b};
-const short=u=>{const m=String(u||'').match(/\/functions\/v1\/d\/([a-z0-9]+)/i);return m?'/d/'+m[1]:u};
-let all=[],from='vše';
-const CZ={Katowice:'Katovice',Kraków:'Krakov',Wrocław:'Vratislav',Warszawa:'Varšava',Wien:'Vídeň',Prague:'Praha'};
-function render(){
-  const g=document.getElementById('grid');
-  const list=all.filter(d=>from==='vše'||d.from_city===from);
-  if(!list.length){g.innerHTML='<div class="empty">Teď tu žádný platný deal není. Nové přidáváme každý den – sleduj <a href="https://www.instagram.com/letovka.cz/">@letovka.cz</a>.</div>';return}
-  g.innerHTML=list.map(d=>`
-  <article class="card${d.mimoradna?' hot':''}">
-    <span class="tag">${d.mimoradna?'⚡ Akční cena':'Akční letenka'}</span>
+const CZ={Katowice:'Katovice','Kraków':'Krakov','Wrocław':'Vratislav',Warszawa:'Varšava',Wien:'Vídeň',Prague:'Praha'};
+const HOME={Praha:'PRG',Brno:'BRQ',Ostrava:'OSR','Vídeň':'VIE',Bratislava:'BTS',Katovice:'KTW',Krakov:'KRK',Vratislav:'WRO','Budapešť':'BUD','Varšava':'WAW','Berlín':'BER','Poznaň':'POZ','Košice':'KSC','Drážďany':'DRS','Lipsko':'LEJ'};
+const METRO={PAR:'CDG',LON:'LHR',ROM:'FCO',MIL:'MXP',NYC:'JFK',STO:'ARN',TYO:'NRT',BUH:'OTP',MOW:'SVO',WAS:'IAD',CHI:'ORD',OSA:'KIX',SEL:'ICN',BJS:'PEK',TCI:'TFN',REK:'KEF',BER:'BER',WAW:'WAW'};
+const MAIN=['PRG','BRQ','OSR','VIE','BTS','KTW','KRK','WRO'];
+const ago=t=>{const h=(Date.now()-new Date(t))/36e5;if(!(h>=0))return'';if(h<1)return'přidáno teď';if(h<24)return`přidáno před ${Math.floor(h)} h`;const d=Math.floor(h/24);return d===1?'přidáno včera':`přidáno před ${d} dny`};
+const ov=s=>{if(!s)return'';const m=String(s).match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/);if(m)return`${+m[3]}. ${+m[2]}. v ${m[4]}:${m[5]}`;return String(s).replace(' · ',' v ')};
+let all=[],sel=null,sort='new',AP=null;
+try{sel=localStorage.getItem('letovka_from')||null}catch(e){}
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)};
+
+/* config bits */
+if(CFG.WA_URL){['navWa'].forEach(i=>{$(i).href=CFG.WA_URL;$(i).hidden=false});$('footWa').hidden=false;$('footWa').querySelector('a').href=CFG.WA_URL}
+if(CFG.ICO){$('ico').hidden=false;$('ico').textContent='IČO '+CFG.ICO}
+if(CFG.EMAIL){$('mail').hidden=false;$('mail').innerHTML=`<a href="mailto:${esc(CFG.EMAIL)}">${esc(CFG.EMAIL)}</a>`}
+
+function post(fn){return fetch(API+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:'{}'}).then(r=>r.json())}
+
+function airports(){
+  const have=new Set(all.map(d=>d.from_code));
+  const list=[...MAIN.filter(c=>have.has(c)),...[...have].filter(c=>c&&!MAIN.includes(c)).sort()];
+  const cityOf=c=>(all.find(d=>d.from_code===c)||{}).from_city||c;
+  const box=$('airports');const hint=box.querySelector('small');
+  box.innerHTML='';
+  [['','Vše'],...list.map(c=>[c,c])].forEach(([c,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.title=c?cityOf(c):'Všechna letiště';
+    b.setAttribute('aria-pressed',String((sel||'')===c));b.onclick=()=>{sel=c||null;try{c?localStorage.setItem('letovka_from',c):localStorage.removeItem('letovka_from')}catch(e){};airports();render();drawMap();if(innerWidth<900)$('dealy').scrollIntoView({behavior:RM?'auto':'smooth'})};box.appendChild(b)});
+  box.appendChild(hint);
+}
+function sorted(){
+  let l=all.filter(d=>!sel||d.from_code===sel);
+  if(sort==='cheap')l=[...l].sort((a,b)=>a.price-b.price);
+  if(sort==='disc')l=[...l].sort((a,b)=>(b.discount||0)-(a.discount||0));
+  return l;
+}
+const ICON={
+ share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v14"/></svg>',
+ play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>',
+ ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>'};
+function cta(){
+  if(CFG.WA_URL)return`<div class="cta"><div><h3>Nové dealy rovnou do mobilu</h3><p>Sleduj WhatsApp kanál Letovka – pošleme jen nejlepší akce, žádný spam. Odhlásíš se jedním klepnutím.</p></div><a class="btn" href="${esc(CFG.WA_URL)}" rel="noopener">${'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>'}Sledovat na WhatsAppu</a></div>`;
+  return`<div class="cta"><div><h3>Nechceš propásnout další deal?</h3><p>Nové akce dáváme každý den nejdřív na Instagram. Zapni si upozornění na příspěvky.</p></div><a class="btn ig" href="https://www.instagram.com/letovka.cz/" rel="noopener">Sledovat @letovka.cz</a></div>`;
+}
+function card(d){
+  const fresh=(Date.now()-new Date(d.pub))/36e5<24;
+  return`<article class="card${d.mimoradna?' hot':''}" id="d${esc(d.id)}" data-id="${esc(d.id)}">
+   ${d.reel?`<div class="vid"><video preload="none" muted loop playsinline data-src="${esc(d.reel)}"></video><button class="x" type="button" data-close>× Zavřít</button></div>`:''}
+   <div class="cbody">
+    <div class="ctop"><span class="tag mono">${d.mimoradna?'⚡ Akční cena':'Akční letenka'}</span>${fresh?'<span class="new mono">Nové</span>':''}<span class="age">${esc(ago(d.pub))}</span></div>
     ${d.discount?`<div class="off">−${Math.round(d.discount)}%</div>`:''}
-    <div class="route">${esc(d.from_city)} → ${esc(d.to_city)}<small>${esc(d.from_code||'')} → ${esc(d.to_code||'')}</small></div>
-    <div class="price"><b>${kc(d.price)} Kč</b>${d.normal_price?`<s>běžně ${kc(d.normal_price)} Kč</s>`:''}</div>
-    <dl class="meta"><dt>Termín</dt><dd>${esc(rng(d.tam,d.zpet))}</dd>
-      ${d.let_text?`<dt>Let</dt><dd>${esc(d.let_text)}${d.aerolinka?' · '+esc(d.aerolinka):''}</dd>`:''}
-      <dt>Cena</dt><dd>zpáteční · 1 osoba</dd></dl>
-    <a class="buy" href="${esc(d.link)}" rel="nofollow sponsored">Koupit letenku →</a>
-    <p class="note">Zveřejněno ${esc(fd(d.datum))} · cena se může změnit</p>
-  </article>`).join('');
+    <div><div class="route">${esc(d.from_city)} → ${esc(d.to_city)}</div><div class="codes">${esc(d.from_code||'')} ✈ ${esc(d.to_code||'')}</div></div>
+    <div class="price"><b data-to="${d.price}" data-from="${d.normal_price||d.price}">${kc(d.price)} Kč</b>${d.normal_price?`<s>běžně ${kc(d.normal_price)} Kč</s>`:''}</div>
+    <dl class="meta"><dt>Termín</dt><dd>${esc(rng(d.tam,d.zpet))}</dd>${d.let_text?`<dt>Let</dt><dd>${esc(d.let_text)}${d.aerolinka?' · '+esc(d.aerolinka):''}</dd>`:''}<dt>Cena</dt><dd>zpáteční · 1 osoba</dd></dl>
+    ${d.overeno?`<div class="ok">${ICON.ok}Cena ověřena ${esc(ov(d.overeno))}</div>`:''}
+    <div class="acts">
+      <a class="buy" href="${esc(d.link)}" rel="nofollow sponsored noopener" target="_blank">Koupit letenku <span>→</span></a>
+      ${d.reel?`<button class="ib" type="button" data-play aria-label="Přehrát video">${ICON.play}</button>`:''}
+      <button class="ib" type="button" data-share aria-label="Poslat deal">${ICON.share}</button>
+    </div>
+   </div></article>`;
 }
-function filters(){
-  const cities=['vše',...[...new Set(all.map(d=>d.from_city))].sort((a,b)=>a.localeCompare(b,'cs'))];
-  const f=document.getElementById('filters');
-  f.innerHTML=cities.map(c=>`<button type="button" aria-pressed="${c===from}">${c==='vše'?'Vše':'z '+esc(c)}</button>`).join('');
-  [...f.children].forEach((b,i)=>b.onclick=()=>{from=cities[i];filters();render()});
+let io;
+function render(){
+  const g=$('grid');const l=sorted();
+  $('cnt').textContent=l.length?`${l.length} ${l.length===1?'deal':l.length<5?'dealy':'dealů'}${sel?' z '+((all.find(d=>d.from_code===sel)||{}).from_city||sel):''} · ceny ověřujeme v Google Flights, mohou se rychle změnit`:'';
+  if(!l.length){g.innerHTML=`<div class="empty">Z tohohle letiště teď aktivní deal nemáme. ${sel?'<button class="pill" type="button" id="resetSel">Zobrazit všechna letiště</button>':''}</div>`+cta();const r=$('resetSel');if(r)r.onclick=()=>{sel=null;try{localStorage.removeItem('letovka_from')}catch(e){};airports();render();drawMap()};return}
+  const DAY=864e5,fr=l.filter(d=>Date.now()-new Date(d.pub)<=10*DAY),old=l.filter(d=>Date.now()-new Date(d.pub)>10*DAY);
+  const main=fr.length>=3?fr:l,rest=fr.length>=3?old:[];
+  g.innerHTML=main.map((d,i)=>card(d)+(i===3?cta():'')).join('')+(main.length<=3?cta():'')
+    +(rest.length?`<details class="older"><summary class="pill">Starší dealy (${rest.length}) – cena už nemusí platit</summary><div class="grid" style="margin-top:14px">${rest.map(card).join('')}</div></details>`:'');
+  g.querySelectorAll('details.older').forEach(x=>x.addEventListener('toggle',()=>x.querySelectorAll('.card').forEach(c=>{c.classList.add('in')})));
+  if(io)io.disconnect();
+  io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const c=e.target;io.unobserve(c);c.classList.add('in');countUp(c.querySelector('.price b'))}),{threshold:.15});
+  g.querySelectorAll('.card').forEach(c=>RM?c.classList.add('in'):io.observe(c));
 }
-fetch(API,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:'{}'})
- .then(r=>r.json()).then(d=>{
-   const seen=new Set();
-   all=(Array.isArray(d)?d:[]).map(x=>({...x,from_city:CZ[x.from_city]||x.from_city,to_city:CZ[x.to_city]||x.to_city})).filter(x=>x.price&&x.from_city&&x.to_city&&x.link).filter(x=>{const k=x.from_city+x.to_city+x.tam;if(seen.has(k))return false;seen.add(k);return true});
-   filters();render();
- }).catch(()=>{document.getElementById('grid').innerHTML='<div class="empty">Dealy se nepodařilo načíst. Zkus to za chvíli, nebo mrkni na <a href="https://www.instagram.com/letovka.cz/">@letovka.cz</a>.</div>'});
+function countUp(b){
+  if(!b||RM)return;const to=+b.dataset.to,from=+b.dataset.from;if(!(from>to))return;
+  const t0=performance.now(),D=900;
+  const f=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);b.textContent=kc(from+(to-from)*e)+' Kč';if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);
+}
+$('grid').addEventListener('click',e=>{
+  const c=e.target.closest('.card');if(!c)return;const d=all.find(x=>x.id===c.dataset.id);
+  if(e.target.closest('[data-share]')){
+    const url=`https://letovka.cz/#d${d.id}`,text=`${d.from_city} → ${d.to_city} zpáteční za ${kc(d.price)} Kč (${rng(d.tam,d.zpet)}) – poletíme?`;
+    if(navigator.share)navigator.share({title:'Letovka',text,url}).catch(()=>{});
+    else navigator.clipboard.writeText(text+' '+url).then(()=>toast('Odkaz zkopírován – pošli ho parťákovi ✈'));
+  }
+  if(e.target.closest('[data-play]')){const v=c.querySelector('video');if(!v.src)v.src=v.dataset.src;c.classList.add('playing');v.play().catch(()=>{});c.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
+  if(e.target.closest('[data-close]')){const v=c.querySelector('video');v.pause();c.classList.remove('playing')}
+});
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{sort=b.dataset.s;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()});
+
+function ticker(){
+  const items=all.slice(0,14).map(d=>`<a href="#d${esc(d.id)}">${esc(d.from_city)} → ${esc(d.to_city)} <b>${kc(d.price)} Kč</b>${d.discount?` −${Math.round(d.discount)} %`:''}</a>`);
+  if(!items.length)return;const s=items.join('<span>✈</span>');$('ticker').innerHTML=s+'<span>✈</span>'+s+'<span>✈</span>';
+}
+/* map */
+const proj=([lat,lon])=>[(lon-P.L0)*P.c*P.k,(P.B1-lat)*P.k];
+const code=c=>METRO[c]||c;
+function drawMap(){
+  if(!AP)return;
+  const g=$('arcs');const W=1000,H=760;let out='',seen=new Set(),n=0;
+  const l=all.filter(d=>!sel||d.from_code===sel);
+  const origins=new Set();
+  l.forEach(d=>{
+    const a=AP[code(d.from_code)],b=AP[code(d.to_code)];if(!a||!b)return;
+    const k=d.from_code+d.to_code;if(seen.has(k)||n>=24)return;seen.add(k);n++;
+    let [x1,y1]=proj(a),[x2,y2]=proj(b);origins.add(d.from_code);
+    let edge=false;
+    if(x2<20||x2>W-20||y2<20||y2>H-20){ // clamp to frame along the line
+      const tx=x2<20?(20-x1)/(x2-x1):x2>W-20?(W-20-x1)/(x2-x1):1, ty=y2<20?(20-y1)/(y2-y1):y2>H-20?(H-20-y1)/(y2-y1):1;
+      const t=Math.min(tx,ty);x2=x1+(x2-x1)*t;y2=y1+(y2-y1)*t;edge=true}
+    const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),bend=Math.min(120,len*.28);
+    const cx=mx+dy/len*bend*(dx>0?-1:1),cy=my-Math.abs(dx/len)*bend;
+    const pth=`M${x1.toFixed(1)} ${y1.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+    const L=Math.ceil(len*1.25),delay=(n*.12).toFixed(2);
+    out+=`<path class="arc${d.mimoradna?' hl':''}" id="r${n}" d="${pth}" style="--len:${L};animation-delay:${delay}s"/>`;
+    out+=`<circle class="dst" cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="${edge?6:7}"/>`;
+    if(n<=10)out+=`<text class="lbl" x="${(x2+(x2>W-160?-12:12)).toFixed(1)}" y="${(y2+7).toFixed(1)}" text-anchor="${x2>W-160?'end':'start'}">${esc((d.to_city||'').split(' (')[0])}${edge?' →':''}</text>`;
+    if(!RM&&n<=6)out+=`<path class="plane" d="M-9 -4 9 0 -9 4 -6 0z"><animateMotion dur="${(3.2+n*.35).toFixed(1)}s" begin="${(1.4+n*.12).toFixed(2)}s" repeatCount="indefinite" rotate="auto"><mpath href="#r${n}"/></animateMotion></path>`;
+  });
+  origins.forEach(c=>{const p=AP[code(c)];if(!p)return;const [x,y]=proj(p);out+=`<circle class="ap" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9"/><text class="lbl" x="${(x+13).toFixed(1)}" y="${(y-10).toFixed(1)}">${esc(c)}</text>`});
+  g.innerHTML=out;$('maplegend').textContent=n?`${n} tras aktuálních dealů`:'Trasy aktuálních dealů';
+}
+function stats(arch){
+  const l=all;const disc=l.filter(d=>d.discount).map(d=>d.discount);
+  const set=(id,v)=>{const e=$(id);if(RM){e.textContent=v;return}const n=parseInt(String(v).replace(/\D/g,''))||0,suf=String(v).replace(/[\d\s]/g,'');const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100);e.textContent=Math.round(n*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+  set('sDeals',l.length);set('sDisc',disc.length?Math.round(disc.reduce((a,b)=>a+b,0)/disc.length)+' %':'–');
+  if(arch){set('sTotal',arch.celkem);set('sDest',arch.destinaci)}
+  if(l.length){const h=(Date.now()-new Date(l[0].pub))/36e5;$('live').textContent=h<24?`Poslední deal ${ago(l[0].pub).replace('přidáno ','')}`:'Hlídáme ceny každý den'}
+}
+function archive(a){
+  if(!a||!a.mesice||!a.mesice.length)return;
+  const M=['leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec'];
+  $('arch').innerHTML=a.mesice.slice(0,6).map(m=>{const [y,mo]=m.mesic.split('-');const c=m.nejlevnejsi||{};return`<div class="month"><h3>${M[+mo-1]} ${y}</h3><div class="big">${m.pocet}</div><p>dealů do ${m.destinaci} destinací · průměrná sleva ${m.prum_sleva} %</p>${c.price?`<p style="margin-top:8px"><b>Nejlevnější:</b> ${esc(c.from_city)} → ${esc(c.to_city)} za ${kc(c.price)} Kč</p>`:''}</div>`}).join('');
+  $('archiv').hidden=false;
+}
+function deepLink(){
+  const h=location.hash.match(/^#d([\w-]+)$/);if(!h)return;
+  const d=all.find(x=>x.id===h[1]);if(!d)return;
+  if(sel&&d.from_code!==sel){sel=null;airports();render()}
+  const c=$('d'+h[1]);if(!c)return;const dt=c.closest('details');if(dt)dt.open=true;c.classList.add('in','flash');setTimeout(()=>c.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'}),150);
+}
+Promise.all([post('letovka_dealy'),post('letovka_archiv').catch(()=>null)]).then(([d,a])=>{
+  const seen=new Set();
+  all=(Array.isArray(d)?d:[]).map(x=>{const f=CZ[x.from_city]||x.from_city;return{...x,from_city:f,to_city:CZ[x.to_city]||x.to_city,from_code:x.from_code||HOME[f]||''}})
+    .filter(x=>x.price&&x.from_city&&x.to_city&&x.link).filter(x=>{const k=x.from_city+x.to_city+x.tam;if(seen.has(k))return false;seen.add(k);return true});
+  if(sel&&!all.some(x=>x.from_code===sel))sel=null;
+  airports();render();ticker();stats(a);archive(a);deepLink();
+  fetch('/airports.json').then(r=>r.json()).then(j=>{AP=j;drawMap()}).catch(()=>{});
+}).catch(()=>{$('grid').innerHTML=`<div class="empty">Dealy se nepodařilo načíst. Zkus to za chvíli, nebo mrkni na <a href="https://www.instagram.com/letovka.cz/">@letovka.cz</a>.</div>`});
+addEventListener('hashchange',deepLink);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(drawMap,200)});
 </script>
 </body>
 </html>
