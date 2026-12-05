@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Letovka – akční zpáteční letenky z Česka a okolí</title>
+<meta name="description" content="Ověřené akční zpáteční letenky z Prahy, Brna, Ostravy, Vídně, Bratislavy, Katovic, Krakova a Vratislavi. Každý den nové dealy.">
+<meta property="og:title" content="Letovka – akční zpáteční letenky">
+<meta property="og:description" content="Ověřené akční letenky z Česka a okolí. Každý den nové dealy.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://letovka.cz/">
+<meta name="theme-color" content="#ffcc00">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ffcc00'/%3E%3Cpath d='M18 46 82 22 60 80 50 56z' fill='%23111214'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600;700&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--sign:#ffcc00;--ink:#111214;--paper:#fbfaf6;--muted:#5d5f63;--line:#e4e1d8;--display:"Barlow Condensed",sans-serif;--body:"Barlow",sans-serif;--mono:"IBM Plex Mono",monospace}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{background:var(--sign)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:34px;letter-spacing:-.02em;text-decoration:none}
+.logo i{width:28px;height:28px;background:var(--ink);clip-path:polygon(0 40%,100% 0,62% 100%,48% 58%)}
+.ig{font-family:var(--mono);font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:3px solid var(--ink);border-radius:99px;padding:7px 14px;white-space:nowrap}
+.ig:hover{background:var(--ink);color:var(--sign)}
+.hero{padding:28px 0 44px}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(44px,9vw,92px);line-height:.92;letter-spacing:-.01em;max-width:12ch}
+.hero p{margin-top:16px;font-size:19px;max-width:46ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font-family:var(--mono);font-weight:600;font-size:13px;letter-spacing:.06em;background:var(--ink);color:var(--sign);padding:6px 11px;border-radius:8px}
+main.wrap{padding-top:44px;padding-bottom:56px}
+.bar{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.bar h2{font-family:var(--display);font-weight:800;font-size:40px;line-height:1}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.filters button{font:600 14px var(--body);border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:99px;padding:6px 12px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--sign)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;position:relative}
+.card.hot{background:var(--ink);color:#fff}
+.tag{align-self:flex-start;font-family:var(--mono);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border:2px solid currentColor;border-radius:99px;padding:3px 10px}
+.card.hot .tag{color:var(--sign)}
+.route{font-family:var(--display);font-weight:800;font-size:34px;line-height:1;padding-right:78px}
+.route small{display:block;font-family:var(--mono);font-weight:600;font-size:13px;letter-spacing:.08em;color:var(--muted);margin-top:6px}
+.card.hot .route small{color:#bdbdbd}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price b{font-family:var(--display);font-weight:800;font-size:54px;line-height:.9}
+.price s{color:var(--muted);font-weight:600}
+.card.hot .price s{color:#bdbdbd}
+.off{position:absolute;top:16px;right:16px;width:70px;height:70px;border-radius:50%;background:var(--sign);color:var(--ink);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:24px;transform:rotate(-12deg)}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:15px}
+.meta dt{color:var(--muted)}
+.card.hot .meta dt{color:#bdbdbd}
+.buy{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--sign);color:var(--ink);font-family:var(--display);font-weight:800;font-size:22px;text-decoration:none;border-radius:12px;padding:12px;border:2px solid var(--ink)}
+.buy:hover{filter:brightness(.95)}
+.note{font-size:13px;color:var(--muted)}
+.card.hot .note{color:#bdbdbd}
+.empty{border:2px dashed var(--ink);border-radius:18px;padding:28px;text-align:center}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:48px}
+.how div{border-top:4px solid var(--ink);padding-top:12px}
+.how h3{font-family:var(--display);font-weight:800;font-size:26px}
+footer{background:var(--ink);color:#cfcfcf;padding:28px 0;font-size:14px}
+footer a{color:var(--sign)}
+@media (max-width:480px){.route{font-size:30px}.price b{font-size:46px}.top{padding:14px 0}.logo{font-size:30px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="logo" href="/"><i></i>letovka</a>
+      <a class="ig" href="https://www.instagram.com/letovka.cz/" rel="noopener">@letovka.cz</a>
+    </div>
+    <section class="hero">
+      <h1>Akční zpáteční letenky z Česka a okolí</h1>
+      <p>Každý den hlídáme ceny z našich i okolních letišť. Sem dáváme jen ověřené akce – zpáteční, pro 1 osobu, se srovnáním s běžnou cenou.</p>
+      <div class="chips"><span class="chip">PRG</span><span class="chip">BRQ</span><span class="chip">OSR</span><span class="chip">VIE</span><span class="chip">BTS</span><span class="chip">KTW</span><span class="chip">KRK</span><span class="chip">WRO</span></div>
+    </section>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="bar">
+    <h2>Aktuální dealy</h2>
+    <div class="filters" id="filters" role="group" aria-label="Odletové letiště"></div>
+  </div>
+  <div class="grid" id="grid"><div class="empty">Načítám aktuální dealy…</div></div>
+
+  <section class="how">
+    <div><h3>Ověřené ceny</h3><p>Každou akci kontrolujeme proti aktuálním cenám a běžné ceně na trase. Žádné vymyšlené slevy.</p></div>
+    <div><h3>Jen zpáteční</h3><p>Ceny jsou vždy za zpáteční letenku pro 1 osobu v Kč. Za zavazadla si aerolinky obvykle účtují zvlášť.</p></div>
+    <div><h3>Rychle pryč</h3><p>Akční ceny často zmizí do pár hodin. Nejrychlejší upozornění najdeš na Instagramu <a href="https://www.instagram.com/letovka.cz/">@letovka.cz</a>.</p></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Letovka – akční letenky. Odkazy „Koupit“ vedou na vyhledávač letenek; z nákupu můžeme získat provizi, cena pro tebe je stejná. Ceny se mohou kdykoli změnit – ověř si je před nákupem.</p>
+  </div>
+</footer>
+
+<script>
+const API='https://jiivnbytmlptlizdqkil.supabase.co/rest/v1/rpc/letovka_dealy';
+const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImppaXZuYnl0bWxwdGxpemRxa2lsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQzMTA3MDAsImV4cCI6MjA5OTg4NjcwMH0.k699LUN7xZiGs43iWwm4k4tCDnQlFoeYDurMVoDrqDY';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const kc=n=>Math.round(n).toLocaleString('cs-CZ');
+const fd=s=>{if(!s)return'';const m=String(s).match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${+m[3]}. ${+m[2]}. ${m[1]}`:s};
+const rng=(a,b)=>{a=fd(a);b=fd(b);const ya=a.match(/\s?(\d{4})$/),yb=b.match(/\s?(\d{4})$/);if(ya&&yb&&ya[1]===yb[1])a=a.replace(/\s?\d{4}$/,'');return a+' – '+b};
+const short=u=>{const m=String(u||'').match(/\/functions\/v1\/d\/([a-z0-9]+)/i);return m?'/d/'+m[1]:u};
+let all=[],from='vše';
+const CZ={Katowice:'Katovice',Kraków:'Krakov',Wrocław:'Vratislav',Warszawa:'Varšava',Wien:'Vídeň',Prague:'Praha'};
+function render(){
+  const g=document.getElementById('grid');
+  const list=all.filter(d=>from==='vše'||d.from_city===from);
+  if(!list.length){g.innerHTML='<div class="empty">Teď tu žádný platný deal není. Nové přidáváme každý den – sleduj <a href="https://www.instagram.com/letovka.cz/">@letovka.cz</a>.</div>';return}
+  g.innerHTML=list.map(d=>`
+  <article class="card${d.mimoradna?' hot':''}">
+    <span class="tag">${d.mimoradna?'⚡ Akční cena':'Akční letenka'}</span>
+    ${d.discount?`<div class="off">−${Math.round(d.discount)}%</div>`:''}
+    <div class="route">${esc(d.from_city)} → ${esc(d.to_city)}<small>${esc(d.from_code||'')} → ${esc(d.to_code||'')}</small></div>
+    <div class="price"><b>${kc(d.price)} Kč</b>${d.normal_price?`<s>běžně ${kc(d.normal_price)} Kč</s>`:''}</div>
+    <dl class="meta"><dt>Termín</dt><dd>${esc(rng(d.tam,d.zpet))}</dd>
+      ${d.let_text?`<dt>Let</dt><dd>${esc(d.let_text)}${d.aerolinka?' · '+esc(d.aerolinka):''}</dd>`:''}
+      <dt>Cena</dt><dd>zpáteční · 1 osoba</dd></dl>
+    <a class="buy" href="${esc(d.link)}" rel="nofollow sponsored">Koupit letenku →</a>
+    <p class="note">Zveřejněno ${esc(fd(d.datum))} · cena se může změnit</p>
+  </article>`).join('');
+}
+function filters(){
+  const cities=['vše',...[...new Set(all.map(d=>d.from_city))].sort((a,b)=>a.localeCompare(b,'cs'))];
+  const f=document.getElementById('filters');
+  f.innerHTML=cities.map(c=>`<button type="button" aria-pressed="${c===from}">${c==='vše'?'Vše':'z '+esc(c)}</button>`).join('');
+  [...f.children].forEach((b,i)=>b.onclick=()=>{from=cities[i];filters();render()});
+}
+fetch(API,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:'{}'})
+ .then(r=>r.json()).then(d=>{
+   const seen=new Set();
+   all=(Array.isArray(d)?d:[]).map(x=>({...x,from_city:CZ[x.from_city]||x.from_city,to_city:CZ[x.to_city]||x.to_city})).filter(x=>x.price&&x.from_city&&x.to_city&&x.link).filter(x=>{const k=x.from_city+x.to_city+x.tam;if(seen.has(k))return false;seen.add(k);return true});
+   filters();render();
+ }).catch(()=>{document.getElementById('grid').innerHTML='<div class="empty">Dealy se nepodařilo načíst. Zkus to za chvíli, nebo mrkni na <a href="https://www.instagram.com/letovka.cz/">@letovka.cz</a>.</div>'});
+</script>
+</body>
+</html>
